@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Iris Torres Isaguirre Portfolio</title>
+<meta name="claude:search" content="An interactive career portfolio for an ad sales and brand partnerships leader. Visitors click through a career timeline, open tabbed campaign case studies with brand lift and click charts, filter signature deals by category, explore a client book, and open a sponsorship sales playbook. Deep blue bands, white panels and a magenta accent, like a publisher's media kit or an online CV.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500;700;800&family=Red+Hat+Text:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a senior seller's portfolio, confident and exact
+   IDEA a publisher's media kit: audience, proof points, rate-card precision
+   PICTURE a career band at true time scale, each role a clickable flight
+   COLOUR oxford blue band, white panels, magenta for the numbers that matter
+   TYPE Red Hat Display + Red Hat Text
+   LAYOUT laptop: title and figures over a full-width career band; phone: stacked, band scrolls in lanes */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#070f26);--ink:light-dark(#0e1a36,#e8ecf6);--mute:light-dark(#4d5a78,#a3aec8);--band:#0b1f4b;--band2:light-dark(#f2f4f9,#0d1a3c);--line:light-dark(#dde2ee,#22305a);--acc:#e0115f;--acc2:light-dark(#b40c4b,#ff4f8e);--sky:light-dark(#2f6fd8,#7aa6ff)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:70px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Red Hat Text",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Red Hat Display",system-ui,sans-serif;letter-spacing:-.02em;line-height:1.05;margin:0;text-wrap:balance}
+h2{font-size:clamp(28px,3.4vw,40px);margin-bottom:10px}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.lede{color:var(--mute);max-width:62ch;margin:0 0 24px}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+nav{position:sticky;top:0;z-index:5;background:var(--band);color:#fff;border-bottom:1px solid #1d3570}
+nav .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:6px 22px;padding:12px max(5vw,16px)}
+nav b{font-family:"Red Hat Display";font-size:17px;margin-right:auto}
+nav a{color:#c9d4f0;text-decoration:none;font-size:15px;padding:8px 0}
+nav a:hover{color:#fff}
+@media(max-width:700px){nav{position:static}nav .wrap{flex-wrap:nowrap;overflow-x:auto;gap:18px;scrollbar-width:none}nav b{flex:none;margin-right:8px}nav a{flex:none}}
+</style>
+<nav><div class="wrap"><b>Iris Torres Isaguirre</b><a href="#gaming">Gaming</a><a href="#cases">Case studies</a><a href="#career">Career</a><a href="#deals">Deals</a><a href="#book">Client book</a><a href="#playbook">Playbook</a><a href="#contact">Contact</a></div></nav>
+
+<style>
+.hero{background:var(--band);color:#fff}
+.hero h1{font-size:clamp(38px,5.6vw,64px);max-width:16ch}
+.hero .sub{font-size:clamp(17px,1.6vw,20px);color:#c9d4f0;max-width:56ch;margin:16px 0 30px}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(10em,1fr));gap:2px;background:#1d3570;border:2px solid #1d3570;border-radius:10px;overflow:hidden}
+.figs div{background:#0e275c;padding:16px 18px}
+.figs strong{display:block;font-family:"Red Hat Display";font-size:clamp(30px,3.4vw,42px);line-height:1;color:#fff;white-space:nowrap}
+.figs strong em{font-style:normal;color:#ff4f8e}
+.figs span{display:block;color:#c9d4f0;font-size:14px;margin-top:6px}
+.tl{margin-top:34px;background:#0e275c;border-radius:12px;padding:18px 18px 14px}
+.tl-head{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;color:#c9d4f0;font-size:14px;margin-bottom:12px}
+.lanes{position:relative}
+.lane{position:relative;height:54px;margin-bottom:6px}
+.seg{position:absolute;top:0;bottom:0;border:0;border-radius:8px;padding:6px 10px;text-align:left;color:#0b1f4b;font-size:13px;line-height:1.2;overflow:hidden;transition:transform .15s}
+.seg b{display:block;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.seg span{white-space:nowrap}
+.seg:hover{transform:translateY(-2px)}
+.seg[aria-pressed=true]{box-shadow:0 0 0 3px #fff,0 0 0 6px var(--acc)}
+.places{position:relative;height:24px;border-top:1px dashed #3a5596;margin-top:4px}
+.places span{position:absolute;top:4px;font-size:13px;color:#c9d4f0;white-space:nowrap}
+.axis{position:relative;height:18px}
+.axis span{position:absolute;font-size:13px;color:#8fa1cc;transform:translateX(-50%)}
+.detail{margin-top:16px;background:#fff;color:#0e1a36;border-radius:10px;padding:20px 22px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:10px 28px}
+.detail h3{font-size:24px}
+.detail .meta{color:#4d5a78;margin-top:6px}
+.detail ul{margin:0;padding-left:18px}
+.detail li{margin-bottom:6px}
+@media(max-width:700px){.lane{height:auto;display:flex;flex-direction:column-reverse;gap:8px;margin-bottom:0}.seg{position:static;width:100%!important;min-height:52px;padding:10px 14px}.seg span{display:inline}.places,.axis{display:none}.detail{grid-template-columns:1fr;padding:18px}.tl{padding:14px 12px}}
+</style>
+<header class="hero band" id="top"><div class="wrap">
+  <h1>Gaming, sports and entertainment sponsorship, from Singapore to Europe</h1>
+  <p class="sub">Six years at Twitch and Amazon: a founding seller on Twitch's first commercial team in Singapore, now Senior Account Director at Amazon Ads and Twitch in Berlin, selling sports, entertainment and gaming sponsorship across Twitch, TwitchCon and Prime Video live sports.</p>
+  <div class="figs">
+    <div><strong>$<em>6</em>M</strong><span>Revenue in 2025 as the sole AE on non-endemic gaming</span></div>
+    <div><strong>$<em>5</em>M</strong><span>PUBG / Krafton multi-format partnership</span></div>
+    <div><strong><em>14</em></strong><span>Markets in a single Binance deal</span></div>
+    <div><strong><em>130</em>%</strong><span>Of quota in 2024, and above target every year since</span></div>
+  </div>
+  <div class="tl" id="career">
+    <div class="tl-head"><span>My Twitch and Amazon journey. Select a chapter.</span><span id="tlhint">Showing: current role</span></div>
+    <div class="lanes" id="lanes"></div>
+    <div class="places" id="places"></div>
+    <div class="axis" id="axis"></div>
+    <div class="detail" id="detail" aria-live="polite"></div>
+  </div>
+</div></header>
+
+<style>
+#gaming{background:light-dark(#fff0f5,#1a0b1f);border-bottom:1px solid var(--line)}
+.g-top{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px;align-items:start}
+.g-top .lede{margin-bottom:0}
+.g-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.g-stats div{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:16px}
+.g-stats strong{display:block;font-family:"Red Hat Display";font-weight:800;font-size:clamp(30px,3.4vw,42px);line-height:1;color:var(--acc2);white-space:nowrap}
+.g-stats span{display:block;font-size:14px;color:var(--mute);margin-top:6px}
+.g-cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:24px}
+.g-cols>div{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:20px}
+.g-cols h3{font-size:19px;margin-bottom:10px}
+.g-cols ul{margin:0;padding-left:18px}
+.g-cols li{margin-bottom:6px}
+.g-cols p{margin:0 0 12px;color:var(--mute);font-size:15px}
+.funnel{display:flex;flex-direction:column;gap:6px}
+.funnel div{display:flex;align-items:center;gap:10px}
+.funnel i{display:block;height:26px;border-radius:6px;background:var(--acc);flex:none}
+.funnel span{font-weight:600;font-size:14px;white-space:nowrap}
+.gal{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:24px}
+.gal figure,.wide{margin:0;background:var(--bg);border:1px solid var(--line);border-radius:12px;overflow:hidden;display:flex;flex-direction:column}
+.gal img,.wide img{display:block;width:100%;height:100%;object-fit:cover}
+.gal .ph{aspect-ratio:3/4;overflow:hidden}
+.gal .ph.fit{background:#0e275c;display:grid;place-items:center;padding:16px}
+.gal .ph.fit img{height:auto;border-radius:10px}
+figcaption{padding:10px 14px;font-size:14px;color:var(--mute)}
+.wide{margin-top:16px}
+.wide .ph{aspect-ratio:1400/353}
+@media(max-width:900px){.g-top,.g-cols{grid-template-columns:1fr}}
+@media(max-width:700px){.gal{grid-template-columns:1fr 1fr}.gal figure:first-child{grid-column:1/-1}.gal figure:first-child .ph{aspect-ratio:4/3}}
+</style>
+<section class="band" id="gaming"><div class="wrap">
+  <div class="g-top">
+    <div>
+      <h2>Gaming is where I've built my name</h2>
+      <p class="lede">I helped launch Twitch's commercial business in Singapore, then carried gaming into Europe as the only account executive on Amazon Ads and Twitch's non-endemic gaming book. I sell game publishers on reaching players where they watch, play and buy, and on measuring what that is worth.</p>
+    </div>
+    <div class="g-stats">
+      <div><strong>$6M</strong><span>Gaming revenue in 2025, as the sole AE on the book</span></div>
+      <div><strong>$5M</strong><span>PUBG / Krafton multi-format Twitch partnership</span></div>
+      <div><strong>1st</strong><span>Commercial Twitch team in Singapore, as a founding seller</span></div>
+      <div><strong>EU5 + SEA</strong><span>Markets sold for Korean and Chinese gaming clients</span></div>
+    </div>
+  </div>
+  <div class="g-cols">
+    <div><h3>Publishers and platforms</h3><ul><li>PUBG / Krafton</li><li>Nexon</li><li>Korean and Chinese game publishers going global</li><li>Non-endemic gaming advertisers across EU5 and Central Europe</li></ul></div>
+    <div><h3>What I sell</h3><ul><li>Twitch sponsorships and multi-format packages</li><li>Creator-led programs with streamers</li><li>Twitch Drops and TwitchCon sponsorships</li><li>Global campaigns run across export markets</li></ul></div>
+    <div><h3>How I measure it</h3><p>Publishers often ask for conversions. I agree upper-funnel goals up front and prove them.</p>
+      <div class="funnel"><div><i style="width:52%"></i><span>Brand awareness</span></div><div><i style="width:42%"></i><span>Aided awareness</span></div><div><i style="width:33%"></i><span>Hours watched</span></div><div><i style="width:24%"></i><span>Brand lift studies</span></div><div><i style="width:15%"></i><span>Search lift</span></div></div>
+    </div>
+  </div>
+  <div class="gal">
+    <figure><div class="ph"><img src="img/pubg-team.webp" width="1000" height="1333" loading="lazy" alt="Four people posing in front of a PUBG Studios video wall"></div><figcaption>With the PUBG Studios team</figcaption></figure>
+    <figure><div class="ph"><img src="img/pubg-booth.webp" width="1000" height="1333" loading="lazy" alt="PUBG Battlegrounds booth with Krafton signage at TwitchCon"></div><figcaption>PUBG Battlegrounds on the TwitchCon show floor</figcaption></figure>
+    <figure><div class="ph fit"><img src="img/pubg-notifs.webp" width="700" height="494" loading="lazy" alt="TwitchCon app notifications for PUBG x Skibidi Mode and PUBG Squad up IRL"></div><figcaption>PUBG moments pushed to attendees in the TwitchCon app, October 2025</figcaption></figure>
+  </div>
+  <figure class="wide"><div class="ph"><img src="img/twitch-homepage.webp" width="1400" height="353" loading="lazy" alt="Twitch homepage with a FragPunk takeover skin on both sides"></div><figcaption>The Twitch homepage takeover format, here for NetEase's FragPunk launch in Germany</figcaption></figure>
+</div></section>
+
+<style>
+#cases{border-bottom:1px solid var(--line)}
+.ctabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:18px}
+.ctab{border:1.5px solid var(--line);background:transparent;border-radius:12px;padding:14px 16px;min-height:44px;text-align:left;font-weight:700;font-family:"Red Hat Display";font-size:17px}
+.ctab small{display:block;font-family:"Red Hat Text";font-weight:500;font-size:14px;color:var(--mute);margin-top:2px}
+.ctab[aria-selected=true]{background:var(--band);border-color:var(--band);color:#fff}
+.ctab[aria-selected=true] small{color:#c9d4f0}
+.case{border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.c-head{background:var(--band);color:#fff;padding:22px 24px;display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:16px 28px;align-items:end}
+.c-head h3{font-size:clamp(24px,2.6vw,32px)}
+.c-head p{margin:8px 0 0;color:#c9d4f0}
+.c-kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px;background:#1d3570;border-radius:10px;overflow:hidden}
+.c-kpis div{background:#0e275c;padding:12px 14px}
+.c-kpis strong{display:block;font-family:"Red Hat Display";font-size:clamp(22px,2.4vw,30px);line-height:1;color:#ff4f8e;white-space:nowrap}
+.c-kpis span{display:block;font-size:13px;color:#c9d4f0;margin-top:4px}
+.c-body{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:24px;padding:24px}
+.c-body h4{font-family:"Red Hat Display";font-size:17px;margin:0 0 6px}
+.c-body p{margin:0 0 16px;color:var(--mute)}
+.c-body ul{margin:0 0 16px;padding-left:18px}
+.c-body li{margin-bottom:6px}
+.chart-h{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px}
+.seg2{display:flex;border:1.5px solid var(--line);border-radius:999px;overflow:hidden}
+.seg2 button{border:0;background:transparent;padding:8px 14px;min-height:40px;font-weight:600;font-size:14px}
+.seg2 button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.db{display:grid;grid-template-columns:9.5em minmax(0,1fr) 3.4em;align-items:center;gap:10px;margin-bottom:10px;font-size:14px}
+.db .tr{position:relative;height:22px;background:var(--band2);border-radius:999px}
+.db .c,.db .e{position:absolute;top:3px;width:16px;height:16px;border-radius:50%;margin-left:-8px;transition:left .35s}
+.db .c{background:var(--mute)}
+.db .e{background:var(--acc)}
+.db .ln{position:absolute;top:9px;height:4px;background:color-mix(in srgb,var(--acc) 45%,transparent);transition:left .35s,width .35s}
+.db b{color:var(--acc2);text-align:right;white-space:nowrap}
+.legend{display:flex;gap:16px;font-size:13px;color:var(--mute);margin-top:6px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+.bars .row{display:grid;grid-template-columns:5.5em minmax(0,1fr) 4.4em;gap:10px;align-items:center;margin-bottom:12px;font-size:14px}
+.bars .stack2{display:flex;flex-direction:column;gap:4px}
+.bars .b{height:16px;border-radius:4px}
+.bars .you{background:var(--acc)}
+.bars .bm{background:var(--mute);opacity:.5}
+.bars b{color:var(--acc2);text-align:right;white-space:nowrap}
+.pkg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.pkg div{border:1px solid var(--line);border-radius:10px;padding:14px}
+.pkg strong{display:block;font-family:"Red Hat Display";font-size:28px;line-height:1;color:var(--acc2)}
+.pkg span{font-size:14px;color:var(--mute)}
+.src{font-size:13px;color:var(--mute);margin-top:12px}
+.cph{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:10px;margin-top:18px}
+.cph figure{margin:0;border-radius:10px;overflow:hidden;border:1px solid var(--line)}
+.cph img{display:block;width:100%;height:240px;object-fit:cover}
+.cph figcaption{padding:8px 10px;font-size:13px}
+@media(max-width:800px){.ctabs{grid-template-columns:1fr}.c-head,.c-body{grid-template-columns:1fr}.db{grid-template-columns:7.5em minmax(0,1fr) 3em}}
+</style>
+<section class="band" id="cases"><div class="wrap">
+  <h2>Case studies</h2>
+  <p class="lede">Three campaigns from Twitch and Amazon Ads, each with the brief, what I built and what it delivered.</p>
+  <div class="ctabs" id="ctabs" role="tablist" aria-label="Case studies"></div>
+  <div class="case" id="case" role="tabpanel"></div>
+</div></section>
+
+<style>
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
+.chip{border:1.5px solid var(--line);background:transparent;border-radius:999px;padding:10px 16px;min-height:44px;font-weight:600;font-size:15px}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.deals{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:16px}
+.deal{border:1px solid var(--line);border-radius:12px;padding:20px;background:var(--bg);display:flex;flex-direction:column;gap:8px}
+.deal .big{font-family:"Red Hat Display";font-weight:800;font-size:40px;line-height:1;color:var(--acc2);white-space:nowrap}
+.deal .who{font-weight:600}
+.deal .tag{font-size:13px;color:var(--mute)}
+.deal p{margin:0;color:var(--mute)}
+.deal[hidden]{display:none}
+</style>
+<section class="band" id="deals"><div class="wrap">
+  <h2>Signature deals and results</h2>
+  <p class="lede">Proof points from Twitch and Amazon. Filter by the kind of business.</p>
+  <div class="chips" id="chips" role="group" aria-label="Filter deals"></div>
+  <div class="deals" id="dealgrid"></div>
+</div></section>
+
+<style>
+#book{background:var(--band2)}
+.flow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr) minmax(0,1fr);gap:18px;align-items:stretch}
+.col{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:18px}
+.col h3{font-size:19px;margin-bottom:12px}
+.org{display:flex;flex-direction:column;gap:8px}
+.org button{display:flex;justify-content:space-between;align-items:center;gap:10px;border:1.5px solid var(--line);background:transparent;border-radius:10px;padding:10px 14px;min-height:44px;font-weight:600;text-align:left}
+.org button small{color:var(--mute);font-weight:500}
+.org button[aria-pressed=true]{border-color:var(--acc);color:var(--acc2)}
+.brands{display:flex;flex-wrap:wrap;gap:8px}
+.brand{padding:8px 12px;border-radius:8px;background:var(--band2);font-weight:600;font-size:15px;transition:opacity .2s}
+.brand small{display:block;font-weight:500;color:var(--mute);font-size:13px}
+.brand.dim{opacity:.25}
+.mk{display:flex;flex-wrap:wrap;gap:8px}
+.mk span{border:1.5px solid var(--sky);color:var(--sky);border-radius:8px;padding:6px 10px;font-weight:600;font-size:14px}
+.mkgroup+.mkgroup{margin-top:16px}
+.mkgroup p{margin:0 0 8px;font-size:14px;color:var(--mute)}
+@media(max-width:800px){.flow{grid-template-columns:1fr}}
+</style>
+<section class="band" id="book"><div class="wrap">
+  <h2>A cross-border client book</h2>
+  <p class="lede">Brands I have sold Twitch, TwitchCon and Prime Video sponsorship to. Pick an origin to see the brands.</p>
+  <div class="flow">
+    <div class="col"><h3>Where clients come from</h3><div class="org" id="origins"></div></div>
+    <div class="col"><h3>Brands and publishers</h3><div class="brands" id="brands"></div></div>
+    <div class="col"><h3>Markets sold into</h3>
+      <div class="mkgroup"><p>Europe, from Berlin</p><div class="mk"><span>UK</span><span>Germany</span><span>France</span><span>Italy</span><span>Spain</span><span>Central Europe</span></div></div>
+      <div class="mkgroup"><p>Middle East</p><div class="mk"><span>KSA</span><span>UAE</span><span>Qatar</span><span>Turkey</span></div></div>
+      <div class="mkgroup"><p>Asia, from Singapore</p><div class="mk"><span>Singapore</span><span>Malaysia</span><span>Philippines</span><span>SEA</span><span>India</span></div></div>
+      
+    </div>
+  </div>
+</div></section>
+
+<style>
+.pb{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.7fr);gap:24px}
+.tabs{display:flex;flex-direction:column;gap:8px}
+.tab{border:1.5px solid var(--line);background:transparent;border-radius:10px;padding:14px 16px;min-height:44px;text-align:left;font-weight:600}
+.tab small{display:block;font-weight:500;color:var(--mute);font-size:14px;margin-top:2px}
+.tab[aria-selected=true]{background:var(--band);color:#fff;border-color:var(--band)}
+.tab[aria-selected=true] small{color:#c9d4f0}
+.panel{border:1px solid var(--line);border-radius:12px;padding:22px 24px}
+.panel h3{font-size:24px;margin-bottom:6px}
+.panel .q{color:var(--mute);margin:0 0 16px}
+.panel ul{margin:0;padding-left:18px}
+.panel li{margin-bottom:8px}
+@media(max-width:760px){.pb{grid-template-columns:1fr}}
+</style>
+<section class="band" id="playbook"><div class="wrap">
+  <h2>How I sell: the playbook</h2>
+  <p class="lede">Recurring client challenges and the approach I bring to each.</p>
+  <div class="pb">
+    <div class="tabs" id="tabs" role="tablist" aria-label="Playbook"></div>
+    <div class="panel" id="panel" role="tabpanel"></div>
+  </div>
+</div></section>
+
+<style>
+#skills{background:var(--band2)}
+.sk{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:16px}
+.sk div{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:18px}
+.sk h3{font-size:18px;margin-bottom:10px}
+.sk ul{margin:0;padding-left:18px;color:var(--mute)}
+.sk li{margin-bottom:4px}
+</style>
+<section class="band" id="skills"><div class="wrap">
+  <h2>Capabilities</h2>
+  <div class="sk">
+    <div><h3>Commercial</h3><ul><li>Prospecting and new business development</li><li>Multi-million-dollar negotiation and close</li><li>RFP responses and bespoke package design</li><li>Pipeline and forecasting in Salesforce</li></ul></div>
+    <div><h3>Sponsorship and events</h3><ul><li>Twitch sponsorship and Brand Partnership Studio</li><li>TwitchCon EU and US on-site activation</li><li>Prime Video live sports: Premier League, Champions League, Wimbledon, NBA</li><li>Creator-led campaigns and Twitch Drops</li></ul></div>
+    <div><h3>Partnership management</h3><ul><li>Sponsor deliverables, approvals and timelines</li><li>Cross-functional delivery with creative, legal and finance</li><li>Senior and C-suite business reviews</li><li>Agency holding groups: GroupM, Omnicom, Publicis</li></ul></div>
+    <div><h3>Languages and education</h3><ul><li>English, native</li><li>Filipino, native</li><li>German, conversational</li><li>BA Broadcast Communication, University of the Philippines Diliman</li></ul></div>
+  </div>
+</div></section>
+
+<style>
+footer{background:var(--band);color:#fff}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:20px}
+footer h2{color:#fff}
+footer p{color:#c9d4f0;margin:0}
+.cta{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.cta a,.cta button{display:inline-flex;align-items:center;min-height:48px;padding:0 20px;border-radius:999px;font-weight:600;text-decoration:none;border:0}
+.cta a{background:var(--acc);color:#fff}
+.cta button{background:transparent;color:#fff;border:1.5px solid #3a5596}
+.mail{font-size:18px;font-weight:600;color:#fff;margin-top:8px!important;overflow-wrap:anywhere}
+</style>
+<footer class="band" id="contact"><div class="wrap">
+  <div><h2>Let's talk partnerships</h2><p>Based in Berlin. Open to conversations about sponsorship and brand partnership roles.</p><p class="mail">iris.isaguirre@gmail.com</p></div>
+  <div class="cta"><a href="mailto:iris.isaguirre@gmail.com">Email me</a><button id="copy" type="button">Copy email</button></div>
+</div></footer>
+
+<script>
+{
+const roles=[
+ {id:"amz",co:"Amazon Ads and Twitch, Berlin",t:"Senior Account Director, Sports, Entertainment and Gaming Sponsorship",s:2022.5,e:2027,c:"#ff4f8e",place:"Berlin",
+  b:["Commercial lead for Twitch sponsorship and brand partnership programs across gaming, esports and consumer categories, owning each account from prospecting and pitch through package design, negotiation, activation, ROI reporting and renewal.","Owned 7 to 8 figure Twitch and Amazon sponsorship programs for Nexon, PUBG / Krafton, Binance, BYD, Great Wall Motors, DJI, Shokz and CosRx.","Sells media and sponsorship packages across Prime Video live sports, including Premier League, Champions League, Wimbledon and NBA across the EU5, with 6 to 7 figure deals on average.","Lead sales and account manager for TwitchCon sponsorships in the EU and US, with deals of $500K or more. Personally handles space, staffing, run-of-show and sponsor sign-off on site, working with 3 to 5 sponsors at each event.","Designs bespoke packages with Twitch's Brand Partnership Studio: content integrations, broadcast overlays, creator-led campaigns, social branded content and Twitch Drops.","Delivered about $6M in 2025 as the only account executive on the non-endemic gaming book.","Beat personal revenue goals every year: 130% of quota in 2024, 114% in 2025 and 105% in H1 2026, closing 12 to 20 high-value partnerships a year.","Negotiates pricing and terms directly with brands and agency holding groups, including GroupM, Omnicom and Publicis, and runs senior and C-suite business reviews that turn ROI into renewals."]},
+ {id:"tw",co:"Twitch, Singapore",t:"Account Director",s:2020,e:2022.5,c:"#b79cff",place:"Singapore",
+  b:["A founding seller on the first commercial Twitch team in Singapore, building the business from the ground up.","Closed a $5M PUBG / Krafton multi-format partnership.","Secured a 14-market partnership with Binance, with KSA, UAE and Qatar as priority markets, growing annual Twitch spend from around $2M to $5M.","Sold sponsorships and creator-led programs to Korean and Chinese gaming and consumer brands.","Managed Dentsu as an agency account in Singapore."]},
+ {id:"pre",co:"Before Twitch",t:"Media and partnership sales across Southeast Asia, 2015 to 2020",s:2018,e:2020,c:"#5d6f9c",place:"Singapore",
+  b:["Teads, Account Director SEA and India (2018 to 2020): grew new business 90% in the first six months and delivered 100% year-on-year growth on existing accounts.","Inskin Media, Account Manager SEA (2017 to 2018): 115% year-on-year revenue growth, with multi-campaign partnerships and preferred supplier agreements.","LHM Independent Media Agency and Knorex (2015 to 2016): media partner negotiation, client onboarding and account management."]}
+];
+const Y0=2018,Y1=2027,pct=y=>((y-Y0)/(Y1-Y0)*100);
+const lanes=[[],[]];
+roles.forEach(r=>{const L=lanes.find(l=>l.every(o=>r.s>=o.e||r.e<=o.s))||lanes[1];L.push(r)});
+const yr=y=>Math.floor(y);
+const lanesEl=document.getElementById("lanes");
+lanesEl.innerHTML=lanes.filter(l=>l.length).map(l=>'<div class="lane">'+l.map(r=>`<button class="seg" data-id="${r.id}" aria-pressed="false" style="left:${pct(r.s)}%;width:calc(${pct(r.e)-pct(r.s)}% - 4px);background:${r.c}"><b>${r.co}</b><span>${r.id==="pre"?"2015 to 2020":yr(r.s)+(r.e>=2027?" to now":" to "+yr(r.e))}</span></button>`).join('')+'</div>').join('');
+const places=[{n:"Singapore",y:2020},{n:"Berlin",y:2022.5}];
+document.getElementById("places").innerHTML=places.map(p=>`<span style="left:${pct(p.y)}%">${p.n}</span>`).join('');
+const ticks=[2020,2021,2022,2023,2024,2025,2026];
+document.getElementById("axis").innerHTML=ticks.map(t=>`<span style="left:${Math.max(3,pct(t))}%">${t}</span>`).join('');
+const det=document.getElementById("detail"),hint=document.getElementById("tlhint");
+function pick(id){const r=roles.find(x=>x.id===id);
+ document.querySelectorAll(".seg").forEach(b=>b.setAttribute("aria-pressed",b.dataset.id===id));
+ det.innerHTML=`<div><h3>${r.co}</h3><div class="meta">${r.t}</div><div class="meta">${r.place}, ${r.id==="pre"?"2015 to 2020":yr(r.s)+(r.e>=2027?" to present":" to "+yr(r.e))}</div></div><ul>${r.b.map(x=>`<li>${x}</li>`).join('')}</ul>`;
+ hint.textContent="Showing: "+r.co;}
+lanesEl.addEventListener("click",e=>{const b=e.target.closest(".seg");if(b)pick(b.dataset.id)});
+pick("amz");
+
+const deals=[
+ {cat:"gaming",big:"$6M",who:"Non-endemic gaming book, Amazon Ads and Twitch",tag:"Gaming and esports · 2025",p:"Revenue delivered in 2025 as the only account executive covering non-endemic gaming advertisers."},
+ {cat:"gaming",big:"$5M",who:"PUBG / Krafton",tag:"Gaming and esports · Twitch",p:"A multi-format partnership for one of Korea's biggest game publishers, combining several Twitch formats into one deal."},
+ {cat:"fintech",big:"14",who:"Binance",tag:"Fintech · Twitch",p:"A 14-market partnership led by KSA, UAE and Qatar, negotiated from around $2M to $5M in annual Twitch spend."},
+ {cat:"events",big:"$500K+",who:"TwitchCon EU and US",tag:"Live events · Twitch",p:"Lead sales and account manager for TwitchCon sponsorships, from pitch through on-site run-of-show and post-event fulfilment."},
+ {cat:"sports",big:"6-7 fig",who:"Prime Video live sports",tag:"Live sports · Prime Video",p:"Media and sponsorship packages across Premier League, Champions League, Wimbledon and NBA in the EU5."},
+ {cat:"agency",big:"130%",who:"Quota attainment, 2024",tag:"Track record",p:"Above target every year: 130% in 2024, 114% in 2025 and 105% in H1 2026, closing 12 to 20 partnerships a year with brands and holding groups such as GroupM, Omnicom and Publicis."}
+];
+const cats=[["all","All"],["gaming","Gaming and esports"],["fintech","Fintech"],["events","Live events"],["sports","Live sports"],["agency","Track record"]];
+const chips=document.getElementById("chips"),grid=document.getElementById("dealgrid");
+chips.innerHTML=cats.map(([k,n],i)=>`<button class="chip" data-k="${k}" aria-pressed="${i===0}">${n}</button>`).join('');
+grid.innerHTML=deals.map(d=>`<article class="deal" data-cat="${d.cat}"><div class="big">${d.big}</div><div class="who">${d.who}</div><div class="tag">${d.tag}</div><p>${d.p}</p></article>`).join('');
+chips.addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;const k=b.dataset.k;
+ chips.querySelectorAll(".chip").forEach(c=>c.setAttribute("aria-pressed",c===b));
+ grid.querySelectorAll(".deal").forEach(d=>d.hidden=!(k==="all"||d.dataset.cat===k));});
+
+const brands=[["Nexon","Gaming","kr"],["PUBG / Krafton","Gaming","kr"],["CosRx","K-beauty","kr"],["BYD","Automotive","cn"],["Great Wall Motors","Automotive","cn"],["DJI","Drones and cameras","cn"],["Shokz","Audio","cn"],["ZTE nubia","Gaming phones","cn"],["Binance","Fintech","gl"]];
+const origins=[["all","All origins"],["cn","China"],["kr","Korea"],["gl","Global"]];
+const oEl=document.getElementById("origins"),bEl=document.getElementById("brands");
+oEl.innerHTML=origins.map(([k,n],i)=>{const c=k==="all"?brands.length:brands.filter(b=>b[2]===k).length;return `<button data-k="${k}" aria-pressed="${i===0}">${n}<small>${c} ${c===1?"brand":"brands"}</small></button>`}).join('');
+bEl.innerHTML=brands.map(b=>`<div class="brand" data-o="${b[2]}">${b[0]}<small>${b[1]}</small></div>`).join('');
+oEl.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const k=b.dataset.k;
+ oEl.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b));
+ bEl.querySelectorAll(".brand").forEach(x=>x.classList.toggle("dim",!(k==="all"||x.dataset.o===k)));});
+
+const plays=[
+ {t:"Live events and TwitchCon",s:"Sponsorships that work on the show floor",q:"An event sponsorship is only as good as its delivery. I stay on the deal from pitch to the last sign-off on site.",
+  b:["Lead sales and account manager for TwitchCon sponsorships in the EU and US, with deals of $500K or more.","Handle space, staffing, run-of-show and sponsor sign-off on site, with 3 to 5 sponsors at each event.","Manage sponsor deliverables, approvals and timelines with Twitch's Brand Partnership Studio and production teams.","Example: nubia as official marketing partner of Twitch Rivals at TwitchCon EU in Rotterdam."]},
+ {t:"Live sports on Prime Video",s:"Premium sports inventory across the EU5",q:"Live sports give brands scale and a lean-in audience. I package it so a brand can start small and grow across the season.",
+  b:["Sell media and sponsorship packages across Premier League, Champions League, Wimbledon and NBA across the EU5.","Deals average 6 to 7 figures.","Build tiered offers, from season tickets to tactical bundles, with third-party measurement included."]},
+ {t:"Agencies and holding groups",s:"Selling through and with agencies",q:"Most budgets move through agencies, so I treat planners and investment teams as partners.",
+  b:["Negotiate pricing and commercial terms directly with GroupM, Omnicom and Publicis.","Secure multi-campaign and multi-market partnerships.","Run senior and C-suite business reviews that turn ROI into renewals and incremental budget."]},
+ {t:"Finding new money",s:"New business and whitespace",q:"The best deals are the ones nobody had budgeted for. I hunt for them and educate clients on formats they have not tried.",
+  b:["Hunt new clients through cold calls and LinkedIn outreach to decision makers.","Research prospects and build target lists, then take each one from first call to close and renewal.","Spot whitespace across brands and markets to unlock investment that was not already budgeted.","Keep weekly pipeline and forecasting accurate in Salesforce."]}
+];
+const tabs=document.getElementById("tabs"),panel=document.getElementById("panel");
+tabs.innerHTML=plays.map((p,i)=>`<button class="tab" role="tab" id="tab${i}" aria-selected="${i===0}" data-i="${i}">${p.t}<small>${p.s}</small></button>`).join('');
+function show(i){const p=plays[i];
+ tabs.querySelectorAll(".tab").forEach((t,j)=>t.setAttribute("aria-selected",j===i));
+ panel.setAttribute("aria-labelledby","tab"+i);
+ panel.innerHTML=`<h3>${p.t}</h3><p class="q">${p.q}</p>${p.f?'<div class="funnel">'+p.f.map(([n,w])=>`<div><i style="width:${w*0.55}%"></i><span>${n}</span></div>`).join('')+'</div>':''}<ul>${p.b.map(x=>`<li>${x}</li>`).join('')}</ul>`;}
+tabs.addEventListener("click",e=>{const b=e.target.closest(".tab");if(b)show(+b.dataset.i)});
+tabs.addEventListener("keydown",e=>{const cur=[...tabs.children].findIndex(t=>t.getAttribute("aria-selected")==="true");let n=null;
+ if(e.key==="ArrowDown"||e.key==="ArrowRight")n=(cur+1)%plays.length;if(e.key==="ArrowUp"||e.key==="ArrowLeft")n=(cur+plays.length-1)%plays.length;
+ if(n!==null){e.preventDefault();show(n);tabs.children[n].focus();}});
+show(0);
+
+
+const cases=[
+ {id:"nexon",tab:"Nexon",sub:"The First Descendant, 2024",title:"Launching a new looter shooter in five markets",
+  intro:"Nexon Korea's global launch of The First Descendant, run across Amazon Ads and Twitch from pre-launch in June 2024 through Season 2 in December.",
+  kpis:[["130M+","Ad impressions across Twitch and Amazon Ads"],["32M","Minutes watched on sponsored streams and Bounty Board"],["85%","Video completion rate on premium video"],["+18 pts","Aided ad awareness in the brand lift study"]],
+  brief:"Build awareness and play intent for a brand-new IP among gamers in the US, UK, Germany, France and Japan, then keep players engaged through each season update.",
+  built:["A full-funnel plan: Twitch homepage takeovers, first-impression video takeovers and premium video for reach","Sponsored streams with local creators in every market, built around in-game challenges that showed new characters","Twitch Bounty Board to scale creator content, 728 bounties completed","A Twitch brand lift study across five European and US markets"],
+  result:"Every sponsored stream met or beat its benchmark, and the homepage carousel drove 59% to 98% of stream views. Nexon renewed for each season update, and I proposed an always-on plan and a TwitchCon 2025 presence for the next year.",
+  chart:"lift"},
+ {id:"zte",tab:"ZTE nubia",sub:"TwitchCon media, 2025",title:"Beating click benchmarks for a phone brand at TwitchCon",
+  intro:"nubia became official marketing partner of Twitch Rivals at TwitchCon EU in Rotterdam (31 May to 1 June 2025), with a show-floor booth for the nubia Neo 3 GT and Twitch media in Italy, Germany and Spain.",
+  kpis:[["1.8M","Impressions across three markets"],["558K","People reached"],["7,300+","Click-throughs"],["2.6x","Best CTR against benchmark, in Spain"]],
+  brief:"Put nubia's gaming phones in front of Twitch's most engaged European audience during TwitchCon season and drive traffic, not just views.",
+  built:["Official marketing partnership of Twitch Rivals at TwitchCon EU, plus a booth where attendees and creators could play on the nubia Neo 3 GT","A Twitch media plan tied to TwitchCon, split by market for Italy, Germany and Spain","Separate delivery and reporting per market, so each country team saw its own results","Performance read against Twitch click benchmarks for each market"],
+  result:"Click-through rates beat the benchmark in every market, at two to 2.6 times the norm, showing a hardware brand can drive action from Twitch, not only awareness.",
+  chart:"ctr",photos:[["img/nubia-booth.webp","nubia booth at TwitchCon EU with Neo 3 GT branding","The nubia booth, TwitchCon EU Rotterdam"],["img/nubia-live.webp","A creator filming at the nubia booth","Creators streaming from the booth"]]},
+ {id:"binance",tab:"Binance",sub:"Twitch to Prime Video",title:"Growing a fintech partnership from Twitch to live sports",
+  intro:"Binance first came to Twitch with a partnership across 14 markets. I then built a live sports offer on Prime Video to take the relationship into premium video across Europe.",
+  kpis:[["14","Markets in the original Twitch partnership"],["EU5","Markets in the Prime Video sports offer"],["120+","NBA matches a season on Prime Video"],["15-16","Champions League games per market"]],
+  brief:"Keep a global fintech brand growing on Amazon by giving it scale and premium context, with younger and highly engaged sports audiences.",
+  built:["A UEFA Champions League package on Prime Video for the UK, Germany and Italy, from season tickets to tactical bundles","An NBA season package across the EU5, with two preferred spots per match plus Prime Video ads","Third-party measurement and interactive ad formats built into every tier","Audience insight on Prime Video's sports fans to support the case"],
+  result:"A clear upgrade path from a creator-led Twitch partnership to always-on presence in premium live sports, structured so Binance could start small and scale up across the season.",
+  chart:"pkg"}
+];
+const lift={all:[["Aided brand awareness",47,63],["Aided ad awareness",31,49],["Favourability",17,28],["Play intent",21,34],["Recommendation",16,26],["Message recall",29,42]],
+ media:[["Aided brand awareness",47,62],["Aided ad awareness",31,48],["Favourability",17,27],["Play intent",21,34],["Recommendation",16,26],["Message recall",29,41]],
+ streamers:[["Aided brand awareness",47,65],["Aided ad awareness",31,50],["Favourability",17,28],["Play intent",21,33],["Recommendation",16,26],["Message recall",29,45]]};
+const ctr=[["Italy",0.48,0.20],["Spain",0.40,0.15],["Germany",0.29,0.15]];
+const ctabs=document.getElementById("ctabs"),caseEl=document.getElementById("case");
+ctabs.innerHTML=cases.map((c,i)=>`<button class="ctab" role="tab" id="ct${i}" aria-selected="${i===0}" data-i="${i}">${c.tab}<small>${c.sub}</small></button>`).join('');
+function liftRows(k){return lift[k].map(([n,c,e])=>`<div class="db"><span>${n}</span><div class="tr"><i class="ln" style="left:${c}%;width:${e-c}%"></i><i class="c" style="left:${c}%"></i><i class="e" style="left:${e}%"></i></div><b>+${e-c} pts</b></div>`).join('');}
+function chartHTML(c){
+ if(c.chart==="lift")return `<div class="chart-h"><h4>Brand lift: control vs exposed</h4><div class="seg2" id="liftseg"><button data-k="all" aria-pressed="true">All exposed</button><button data-k="media" aria-pressed="false">Ads</button><button data-k="streamers" aria-pressed="false">Streamers</button></div></div><div id="liftrows">${liftRows("all")}</div><div class="legend"><span><i style="background:var(--mute)"></i>Did not see campaign</span><span><i style="background:var(--acc)"></i>Saw campaign</span></div><p class="src">Twitch Research Power Group brand lift study, July 2024, DE, IT, ES, UK and US, adults 18+, all lifts significant at 90%.</p>`;
+ if(c.chart==="ctr"){const mx=0.5;return `<h4>Click-through rate vs Twitch benchmark</h4><div class="bars">${ctr.map(([m,y,b])=>`<div class="row"><span>${m}</span><div class="stack2"><i class="b you" style="width:${y/mx*100}%"></i><i class="b bm" style="width:${b/mx*100}%"></i></div><b>${y.toFixed(2)}%</b></div>`).join('')}</div><div class="legend"><span><i style="background:var(--acc)"></i>nubia CTR</span><span><i style="background:var(--mute);opacity:.5"></i>Benchmark</span></div><p class="src">Twitch campaign media report, 2025.</p>`;}
+ return `<h4>The Prime Video sports offer</h4><div class="pkg"><div><strong>UCL</strong><span>Champions League in the UK, Germany and Italy, Sep 2025 to May 2026, with post-match highlight shows</span></div><div><strong>NBA</strong><span>A season of matches across the EU5 from October 2025, including playoffs and the NBA Cup</span></div><div><strong>3 tiers</strong><span>Season ticket, half-season pass and tactical bundles of three or more games</span></div><div><strong>+</strong><span>Third-party measurement and interactive video ads as added value</span></div></div>`;
+}
+function showCase(i){const c=cases[i];
+ ctabs.querySelectorAll(".ctab").forEach((t,j)=>t.setAttribute("aria-selected",j===i));
+ caseEl.setAttribute("aria-labelledby","ct"+i);
+ caseEl.innerHTML=`<div class="c-head"><div><h3>${c.title}</h3><p>${c.intro}</p></div><div class="c-kpis">${c.kpis.map(([a,b])=>`<div><strong>${a}</strong><span>${b}</span></div>`).join('')}</div></div><div class="c-body"><div><h4>The brief</h4><p>${c.brief}</p><h4>What I built</h4><ul>${c.built.map(x=>`<li>${x}</li>`).join('')}</ul><h4>The result</h4><p>${c.result}</p></div><div>${chartHTML(c)}${c.photos?`<div class="cph">${c.photos.map(([src,alt,cap])=>`<figure><img src="${src}" alt="${alt}" loading="lazy"><figcaption>${cap}</figcaption></figure>`).join('')}</div>`:''}</div></div>`;}
+ctabs.addEventListener("click",e=>{const b=e.target.closest(".ctab");if(b)showCase(+b.dataset.i)});
+caseEl.addEventListener("click",e=>{const b=e.target.closest("#liftseg button");if(!b)return;
+ document.querySelectorAll("#liftseg button").forEach(x=>x.setAttribute("aria-pressed",x===b));
+ document.getElementById("liftrows").innerHTML=liftRows(b.dataset.k);});
+showCase(0);
+const cp=document.getElementById("copy");
+cp.addEventListener("click",()=>{navigator.clipboard.writeText("iris.isaguirre@gmail.com").then(()=>{cp.textContent="Copied";setTimeout(()=>cp.textContent="Copy email",1800)}).catch(()=>{cp.textContent="Select the address to copy"});});
+}
+</script>
+</body>
+</html>
